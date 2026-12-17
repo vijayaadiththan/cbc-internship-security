@@ -1,12 +1,15 @@
 # Day 1: Linux, users and permissions
 
-What I built:that I have built aan bash script file named permission.sh which contains two differengt file with different set of permission by running the file we can see the what permissions are given files 
+What I built: That I have built aan bash script file named permission.sh which contains two differengt file with different set of permission by running the file we                    can see the what permissions are given files 
 
 What it printed: It had printed secret.txt and shared.txt both files permissions along with the permission code 
 
 What I learned: how chmod is used to assign the permission for files and permission codes like 777 for everyone, 644 for shared , 600 for owner only r/w
+                mainly i had learn chmod 777 gives read (r), write (w), and execute (x) permissions to everyone—the owner, the group, and any other user on the                     system. This is dangerous because it breaks the principle of least privilege
 
 ![output](output_day1.png)
+
+
 
 > How: open Day 1 in your ByteClass classroom and do its 5 steps, all in the browser. Fill the 3 lines above. Upload your screenshot as output_day1.png (that exact name) so the picture line shows it.
 
