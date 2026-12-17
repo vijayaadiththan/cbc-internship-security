@@ -1,10 +1,10 @@
 # Day 1: Linux, users and permissions
 
-What I built: ...
+What I built:that I have built aan bash script file named permission.sh which contains two differengt file with different set of permission by running the file we can see the what permissions are given files 
 
-What it printed: ...
+What it printed: It had printed secret.txt and shared.txt both files permissions along with the permission code 
 
-What I learned: ...
+What I learned: how chmod is used to assign the permission for files and permission codes like 777 for everyone, 644 for shared , 600 for owner only r/w
 
 ![output](output_day1.png)
 
