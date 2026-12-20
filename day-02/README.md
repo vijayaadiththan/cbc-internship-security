@@ -1,10 +1,10 @@
 # Day 2: Networks: IP, ports, services
 
-What I built: ...
+What I built:A local Python TCP port scanner (day-02/port_scan.py) that spins up a temporary HTTP web server on port 8000 in a background thread and scans 9 common ports on localhost (127.0.0.1) using Python's socket library.
 
-What it printed: ...
+What it printed:Checked 9 common ports on 127.0.0.1, reported port 8000 (http-alt) as OPEN, and confirmed that port 8000 was open because the script started a web server there.
 
-What I learned: ...
+What I learned:How TCP port scanning works under the hood using sockets, timeouts, and connect_ex() to detect open ports without crashing; how threading lets a local test server run alongside the scanner; and why port scanning is a key first step for both finding accidental exposures and mapping authorized targets.
 
 ![output](output_day2.png)
 
