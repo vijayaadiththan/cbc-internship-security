@@ -1,10 +1,15 @@
 # Day 3: How the web talks: HTTP
 
-What I built: ...
+What I built: A Python script (`day-03/headers.py`) that uses Flask's built-in test client to send a local GET request to the practice app (`practice-app/app.py`), prints the HTTP status and response headers, and flags which of the five core security headers are missing.
 
-What it printed: ...
+What it printed: Status 200 OK, the default response headers (such as Content-Type and Content-Length), and the list of missing security headers found (`Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options`, `Strict-Transport-Security`, and `Referrer-Policy` — update this list if your output showed fewer).
 
-What I learned: ...
+What I learned: How to inspect HTTP response headers offline without starting a server or browser, how to run the same check on a live site I own with `curl -I`, and what each missing header protects against:
+- Content-Security-Policy (CSP): Blocks unauthorized scripts and resources to help prevent Cross-Site Scripting (XSS) and data injection.
+- X-Frame-Options: Stops other sites from embedding the page in an iframe to defend against clickjacking.
+- X-Content-Type-Options: Set to `nosniff` to prevent browsers from guessing file types (MIME-confusion attacks).
+- Strict-Transport-Security (HSTS): Forces HTTPS connections to protect against protocol downgrade and man-in-the-middle attacks.
+- Referrer-Policy: Limits how much URL data is shared in the `Referer` header to reduce information leakage.
 
 ![output](output_day3.png)
 
