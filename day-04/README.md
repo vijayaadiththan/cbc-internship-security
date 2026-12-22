@@ -1,10 +1,10 @@
 # Day 4: Passwords and hashing
 
-What I built: ...
+What I built:A Python script (`day-04/passwords.py`) implementing `hash_password` and `check_password` using PBKDF2-HMAC-SHA256 (200,000 iterations), a random 16-byte salt per password via `os.urandom(16)`, and constant-time verification via `hmac.compare_digest`.
 
-What it printed: ...
+What it printed: A 97-character stored value (`salt:hash`), `Same password, different stored value: True`, `Right password: True`, `Wrong password: False`, and the first 16 characters of a plain SHA-256 hash of `password` as a warning example.
 
-What I learned: ...
+What I learned: Why plaintext and fast unsalted hashes like plain SHA-256 are unsafe for password storage, how a unique random salt prevents identical passwords from sharing the same hash, how slow key derivation functions like PBKDF2 slow down brute-force attacks, and why `hmac.compare_digest` is used instead of `==` to avoid timing attacks.
 
 ![output](output_day4.png)
 
