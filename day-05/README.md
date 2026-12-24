@@ -1,10 +1,13 @@
 # Day 5: File integrity checker
 
-What I built: ...
+What I built: A Python file-integrity checker (`day-05/integrity.py`) that hashes every file in `day-05/watch` using SHA-256, saves the baseline to `day-05/baseline.json`, simulates file tampering (edit, delete, and new file creation), and compares a fresh snapshot against the baseline to detect changes.
 
-What it printed: ...
+What it printed: Baseline saved for 3 files
+NEW      backdoor.sh
+CHANGED  config.txt
+DELETED  old.txt
 
-What I learned: ...
+What I learned: How File Integrity Monitoring (FIM) works under the hood using cryptographic hashes like SHA-256—saving a trusted baseline and re-hashing later lets defenders spot unauthorized edits (`config.txt`), deletions (`old.txt`), and unexpected drops (`backdoor.sh`), while untouched files (`notes.txt`) remain silent.
 
 ![output](output_day5.png)
 
