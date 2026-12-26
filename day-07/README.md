@@ -1,10 +1,15 @@
 # Day 7: SQL injection and the fix
 
-What I built: ...
+What I built: A Python script (`day-07/sqli.py`) using an in-memory SQLite database to demonstrate SQL injection (`login_bad` using an f-string) and the fix (`login_good` using parameterized `?` placeholders).
 
-What it printed: ...
+What it printed:
+Normal login, bad code : ('asha',)
+Attack, bad code       : ('admin',)  <- logged in as admin without the password!
+Attack, fixed code     : None
+Normal login, fixed    : ('asha',)
 
-What I learned: ...
+What I learned: Why `admin' --` works on the bad code—the single quote `'` closes the `name` string early inside the f-string query, and `--` turns the rest of the line (`' AND password = 'anything'`) into an SQL comment, so SQLite runs only `SELECT name FROM users WHERE name = 'admin'` and skips the password check completely. Using parameterized queries (`?` placeholders) keeps user input strictly as data rather than executable SQL code, blocking the injection while keeping normal logins working.
+```[cite: 14]
 
 ![output](output_day7.png)
 
