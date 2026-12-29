@@ -1,10 +1,10 @@
 # Day 8: XSS and output escaping
 
-What I built: ...
+What I built: A Python script (day-08/xss.py) that simulates a malicious comment containing an XSS script tag, compares unsafe raw HTML output against output escaped with Python's html.escape() function, and prints a recommended Content-Security-Policy (CSP) header.
 
-What it printed: ...
+What it printed: The unsafe HTML preserved the live script tag (Browser runs a script in the unsafe page: True), while the safe HTML converted <, >, and " into HTML entities (<, >, ") so the script tag was neutralized (False). It also output the extra defense header: Content-Security-Policy: default-src 'self'.
 
-What I learned: ...
+What I learned: How XSS turns untrusted user input into executable code inside other visitors' browsers, how output escaping converts special HTML characters into harmless display text, and why combining escaping with a Content-Security-Policy header provides an extra layer of protection.
 
 ![output](output_day8.png)
 
