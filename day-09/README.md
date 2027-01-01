@@ -1,10 +1,15 @@
 # Day 9: Log analysis: spot a brute force
 
-What I built: ...
+What I built: A Python log-analysis script (`day-09/bruteforce.py`) that parses `data/auth.log` using regular expressions and `collections.Counter` to count failed and successful logins per IP address and flag likely brute-force attackers.
 
-What it printed: ...
+What it printed: Log lines: 80 | failed logins: 25 | good logins: 55
+IP               failed  good
+203.0.113.9          12     0  <-- ALERT: possible brute force
+10.0.0.5              6    19
+192.168.1.20          5    17
+198.51.100.23         2     0
 
-What I learned: ...
+What I learned: How to extract IP addresses from Linux authentication logs (`auth.log`) using regex and reduce false positives by alerting only when an IP has at least 5 failed attempts and more failures than successful logins (`203.0.113.9` triggered the alert with 12 failed and 0 good logins, while `10.0.0.5` and `192.168.1.20` were ignored because they had far more successful logins, and `198.51.100.23` stayed below the threshold of 5).
 
 ![output](output_day9.png)
 
